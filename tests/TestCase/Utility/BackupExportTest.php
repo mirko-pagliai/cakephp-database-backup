@@ -246,6 +246,7 @@ class BackupExportTest extends TestCase
         /** @var \Cake\Event\EventManager $EventManager */
         $EventManager = $this->BackupExport->Executor->getEventManager();
         $this->assertEventFired('Backup.beforeExport', $EventManager);
+        $this->assertEventFiredWith('Backup.beforeExport', 'filename', $result, $EventManager);
         $this->assertEventFired('Backup.afterExport', $EventManager);
     }
 
@@ -291,6 +292,7 @@ class BackupExportTest extends TestCase
         /** @var \Cake\Event\EventManager $EventManager */
         $EventManager = $this->BackupExport->Executor->getEventManager();
         $this->assertEventFired('Backup.beforeExport', $EventManager);
+        $this->assertEventFiredWith('Backup.beforeExport', 'filename', $expectedFilename, $EventManager);
         $this->assertEventFired('Backup.afterExport', $EventManager);
     }
 

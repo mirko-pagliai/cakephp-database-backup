@@ -64,3 +64,15 @@ This is useful when working with very large databases that take a long time to e
 import()
 ```
 Imports the database and returns its filename path on success or `false` if the `Backup.beforeImport` event is stopped.
+
+The `Backup.beforeImport` event is triggered with this data:
+
+* `filename`: the absolute path of the backup to import (the same passed to `Executor::runProcess()`).
+
+A listener can read it with `$Event->getData('filename')`:
+```php
+EventManager::instance()->on('Backup.beforeImport', function (EventInterface $Event): void {
+    // Absolute path of the backup that is about to be imported
+    $filename = $Event->getData('filename');
+});
+```
