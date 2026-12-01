@@ -103,3 +103,15 @@ export()
 ```
 Exports the database and returns its filename path on success or `false` if the `Backup.beforeExport` event is stopped.  
 After the export, the filename is reset: to export again with a custom filename, set it again with [`filename()`](#filename).
+
+The `Backup.beforeExport` event is triggered with this data:
+
+* `filename`: the absolute path of the backup to export (the same passed to `Executor::runProcess()`).
+
+A listener can read it with `$Event->getData('filename')`:
+```php
+EventManager::instance()->on('Backup.beforeExport', function (EventInterface $Event): void {
+    // Absolute path of the backup that is about to be exported
+    $filename = $Event->getData('filename');
+});
+```

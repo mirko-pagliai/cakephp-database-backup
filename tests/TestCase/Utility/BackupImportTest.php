@@ -139,6 +139,7 @@ class BackupImportTest extends TestCase
 
         $this->assertSame($filename, $result);
         $this->assertEventFired('Backup.beforeImport', $EventManager);
+        $this->assertEventFiredWith('Backup.beforeImport', 'filename', $filename, $EventManager);
         $this->assertEventFired('Backup.afterImport', $EventManager);
     }
 

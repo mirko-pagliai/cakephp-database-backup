@@ -71,7 +71,8 @@ class BackupImport extends Utility
      * Imports the database.
      *
      * When importing, this method will trigger these events (implemented by the `Executor` class):
-     *  - `Backup.beforeImport`: will be triggered before import;
+     *  - `Backup.beforeImport`: will be triggered before import. The event data contains `filename`, the absolute path
+     *      of the backup to import (the same passed to `Executor::runProcess()`);
      *  - `Backup.afterImport`: will be triggered after import.
      *
      * @return string|false Filename path on success or `false` if the `Backup.beforeImport` event is stopped
@@ -94,7 +95,7 @@ class BackupImport extends Utility
         }
 
         //Dispatches the `Backup.beforeImport` event implemented by the `Executor` class
-        $BeforeImport = $this->Executor->dispatchEvent('Backup.beforeImport');
+        $BeforeImport = $this->Executor->dispatchEvent('Backup.beforeImport', compact('filename'));
         if ($BeforeImport->isStopped()) {
             return false;
         }
