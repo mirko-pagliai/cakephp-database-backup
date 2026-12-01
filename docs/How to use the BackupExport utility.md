@@ -115,15 +115,3 @@ EventManager::instance()->on('Backup.beforeExport', function (EventInterface $Ev
     $filename = $Event->getData('filename');
 });
 ```
-
-The `Backup.beforeExport` event is triggered with this data:
-
-* `filename`: the absolute path of the backup to export (the same passed to `Executor::runProcess()`).
-
-A listener can read it with `$Event->getData('filename')`:
-```php
-EventManager::instance()->on('Backup.beforeExport', function (EventInterface $Event): void {
-    // Absolute path of the backup that is about to be exported
-    $filename = $Event->getData('filename');
-});
-```

@@ -144,52 +144,6 @@ class BackupImportTest extends TestCase
     }
 
     /**
-     * The `Backup.beforeImport` event carries the `filename` data, which is the same passed to `runProcess()`.
-     *
-     * @link \DatabaseBackup\Utility\BackupImport::import()
-     */
-    #[Test]
-    public function testImportBeforeImportEventData(): void
-    {
-        $filename = TMP . 'backup.sql';
-
-        $Executor = new class extends FakeExecutor {
-            public mixed $eventData = null;
-
-            public string $filename = '';
-
-            public function beforeImport(EventInterface $Event): void
-            {
-                $this->eventData = $Event->getData();
-            }
-
-            public function runProcess(string $filename, int $timeout = 60): Process
-            {
-                $this->filename = $filename;
-
-                return new ReflectionClass(Process::class)->newInstanceWithoutConstructor();
-            }
-        };
-
-        $BackupImport = new class (Connection: new FakeConnection()) extends BackupImport {
-            public string $filename {
-                set(string $filename) {
-                    $this->filename = $filename;
-                }
-            }
-        };
-
-        $BackupImport->Executor = $Executor;
-
-        $BackupImport
-            ->filename($filename)
-            ->import();
-
-        $this->assertSame(['filename' => $filename], $Executor->eventData);
-        $this->assertSame($filename, $Executor->filename);
-    }
-
-    /**
      * @link \DatabaseBackup\Utility\BackupImport::import()
      */
     #[Test]

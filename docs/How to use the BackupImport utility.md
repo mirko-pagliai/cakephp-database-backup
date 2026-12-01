@@ -76,15 +76,3 @@ EventManager::instance()->on('Backup.beforeImport', function (EventInterface $Ev
     $filename = $Event->getData('filename');
 });
 ```
-
-The `Backup.beforeImport` event is triggered with this data:
-
-* `filename`: the absolute path of the backup to import (the same passed to `Executor::runProcess()`).
-
-A listener can read it with `$Event->getData('filename')`:
-```php
-EventManager::instance()->on('Backup.beforeImport', function (EventInterface $Event): void {
-    // Absolute path of the backup that is about to be imported
-    $filename = $Event->getData('filename');
-});
-```
