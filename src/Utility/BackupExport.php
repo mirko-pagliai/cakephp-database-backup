@@ -131,7 +131,8 @@ class BackupExport extends Utility
      * Exports the database.
      *
      * When exporting, this method will trigger these events (implemented by the `Executor` class):
-     * - `Backup.beforeExport`: will be triggered before export;
+     * - `Backup.beforeExport`: will be triggered before export. The event data contains `filename`, the absolute path
+     *     of the backup to export (the same passed to `Executor::runProcess()`);
      * - `Backup.afterExport`: will be triggered after export.
      *
      * @return string|false Filename path on success or `false` if the `Backup.beforeExport` event is stopped
@@ -149,7 +150,7 @@ class BackupExport extends Utility
         $this->filename = '';
 
         //Dispatches the `Backup.beforeExport` event implemented by the `Executor` class
-        $BeforeExport = $this->Executor->dispatchEvent('Backup.beforeExport');
+        $BeforeExport = $this->Executor->dispatchEvent('Backup.beforeExport', compact('filename'));
         if ($BeforeExport->isStopped()) {
             return false;
         }
