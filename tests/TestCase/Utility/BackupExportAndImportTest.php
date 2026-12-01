@@ -20,8 +20,9 @@ use Cake\Core\Exception\CakeException;
 use Cake\Datasource\ConnectionManager;
 use Cake\Datasource\EntityInterface;
 use Cake\ORM\Table;
-use Cake\TestSuite\Fixture\FixtureHelper;
+use Cake\TestSuite\Fixture\FixtureStrategyInterface;
 use Cake\TestSuite\Fixture\SchemaLoader;
+use Cake\TestSuite\Fixture\TruncateStrategy;
 use Cake\TestSuite\TestCase;
 use DatabaseBackup\Executor\MariadbExecutor;
 use DatabaseBackup\Executor\MysqlExecutor;
@@ -76,6 +77,22 @@ class BackupExportAndImportTest extends TestCase
         if (file_exists(TMP . 'test.sq3')) {
             unlink(TMP . 'test.sq3');
         }
+    }
+
+    /**
+     * @inheritDoc
+     */
+    protected function getFixtureStrategy(): FixtureStrategyInterface
+    {
+        //Fixtures are not truncated on teardown, because the tables may no longer exist after a failed import
+        return new class extends TruncateStrategy {
+            /**
+             * @inheritDoc
+             */
+            public function teardownTest(): void
+            {
+            }
+        };
     }
 
     /**
@@ -275,14 +292,9 @@ class BackupExportAndImportTest extends TestCase
         /** @see /tests/schema.php */
         $loader->loadInternalFile(ROOT . 'tests' . DS . 'schema.php');
 
-        /**
-         * Inserts the fixtures without setting the fixture strategy.
-         *
-         * The strategy would truncate the tables on teardown, but here the tables may no longer exist (that is what is
-         *  being tested) and the failure would prevent the teardown from restoring the configuration.
-         */
-        $FixtureHelper = new FixtureHelper();
-        $FixtureHelper->insert($FixtureHelper->loadFixtures(['core.Articles', 'core.Comments']));
+        //Sets the fixtures and fetches tables
+        $this->fixtures = ['core.Articles', 'core.Comments'];
+        $this->setupFixtures();
         $ArticlesTable = $this->fetchTable('Articles');
 
         //Gets the initial data
