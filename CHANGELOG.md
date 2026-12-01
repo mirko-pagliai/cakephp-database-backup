@@ -7,6 +7,8 @@
 * added support for the `Cake\Database\Driver\Mariadb` driver (CakePHP 5.5), with its own `MariadbExecutor` (which
   extends `MysqlExecutor`) and its own `DatabaseBackup.Mariadb.*` commands. Until `3.2.x`, if they are not set, the
   customized `DatabaseBackup.Mysql.*` ones are used;
+* the `Backup.beforeExport` and `Backup.beforeImport` events now carry the `filename` data: the absolute path of the
+  backup to export/import, the same passed to `Executor::runProcess()`;
 * the binaries now depend on the driver: `mysqldump` and `mysql` for `Mysql`, `mariadb-dump` and `mariadb` (as in
   `3.0.x`) for `Mariadb`. For a `Mysql` connection, the `DatabaseBackup.binaries.mariadb-dump` and
   `DatabaseBackup.binaries.mariadb` keys are no longer used;
